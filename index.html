@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beltrán S.A.C. | Línea Premium Fortificada</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <style>
+        /* --- 1. CONFIGURACIÓN GENERAL Y VARIABLES --- */
+        :root {
+            /* Paleta de Colores Profesional */
+            --primary: #1A237E;       /* Azul Oscuro (Tu marca) */
+            --primary-light: #2c3e50;
+            --accent: #FF7F00;        /* Naranja Vibrante (CTA) */
+            --secondary: #00A878;     /* Verde Esmeralda (Salud) */
+            --text-main: #334155;
+            --text-light: #64748b;
+            --bg-body: #f8fafc;
+            --white: #ffffff;
+            
+            /* Efectos */
+            --glass: rgba(255, 255, 255, 0.95);
+            --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        html { scroll-behavior: smooth; }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            overflow-x: hidden;
+        }
+
+        /* --- 2. NAVBAR GLASSMORPHISM --- */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.2rem 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.85); /* Fondo blanco semitransparente siempre para legibilidad */
+            backdrop-filter: blur(10px);
+            transition: var(--transition);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            box-shadow: var(--shadow-sm);
+        }
+
+        /* Logo imagen */
+        .logo img {
+            max-height: 100px; /* Ajuste para navbar */
+            width: auto;
+            vertical-align: middle;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 600;
+            font-size: 0.95rem;
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover { color: var(--primary); }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--accent);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after { width: 100%; }
+
+        /* Botón CTA del menú */
+        .nav-cta {
+            padding: 10px 24px;
+            background: var(--accent);
+            color: white !important;
+            border-radius: 50px;
+            font-weight: 700;
+            box-shadow: 0 4px 15px rgba(255, 127, 0, 0.3);
+        }
+        .nav-cta::after { display: none; }
+        .nav-cta:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(255, 127, 0, 0.5); }
+
+        /* Icono Hamburguesa (Móvil) */
+        .menu-toggle {
+            display: none;
+            font-size: 1.8rem;
+            color: var(--primary);
+            cursor: pointer;
+        }
+
+        /* --- 3. HERO SECTION CINEMATOGRÁFICA --- */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center; /* Centrado horizontal */
+            padding: 120px 8% 60px; /* Padding superior para compensar navbar fija */
+            /* Imagen de fondo real */
+            background-image: linear-gradient(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.8)), 
+                              url('fondo.jpg'); 
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .hero-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+            max-width: 1300px;
+            width: 100%;
+        }
+
+        .hero-content {
+            text-align: left;
+            animation: fadeInUp 1s ease forwards;
+        }
+
+        .tag-hero {
+            display: inline-block;
+            background: rgba(26, 35, 126, 0.1); /* Azul muy claro */
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--primary);
+        }
+
+        .hero h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 3.5rem; /* Tamaño grande */
+            line-height: 1.1;
+            margin-bottom: 20px;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-main);
+            margin-bottom: 35px;
+            line-height: 1.6;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 20px;
+        }
+
+        .btn {
+            padding: 16px 32px;
+            border-radius: 50px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: var(--transition);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: var(--white);
+            box-shadow: 0 10px 20px rgba(255, 127, 0, 0.3);
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(255, 127, 0, 0.4);
+            background-color: #e66a00;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+        .btn-outline:hover {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .hero-image-wrapper {
+            position: relative;
+            animation: fadeInRight 1s ease forwards 0.3s;
+            opacity: 0; /* Inicia invisible para animar */
+        }
+
+        .hero-img-main {
+            width: 100%;
+            height: auto;
+            max-height: 550px;
+            object-fit: contain;
+            filter: drop-shadow(0 20px 40px rgba(0,0,0,0.15)); /* Sombra suave a la imagen PNG */
+            transition: transform 0.5s ease;
+        }
+        
+        .hero-img-main:hover {
+            transform: scale(1.02);
+        }
+
+        /* --- 4. ESTADÍSTICAS RÁPIDAS --- */
+        .stats-section {
+            background-color: var(--primary);
+            color: var(--white);
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            padding: 60px 8%;
+            text-align: center;
+            margin-top: -50px; /* Solapamiento visual */
+            position: relative;
+            z-index: 10;
+            border-radius: 20px 20px 0 0; /* Bordes redondeados arriba */
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+            box-shadow: var(--shadow-xl);
+        }
+
+        .stat-item h3 {
+            font-size: 2.5rem;
+            font-family: 'Montserrat', sans-serif;
+            color: var(--accent);
+            margin-bottom: 5px;
+        }
+        
+        .stat-item p { font-size: 1rem; opacity: 0.9; font-weight: 500;}
+
+        /* --- 5. SECCIONES GENERALES --- */
+        section { padding: 100px 8%; }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 70px;
+        }
+
+        .section-header h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-header h2::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: var(--accent);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        .section-header p {
+            color: var(--text-light);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* --- 6. GRID DE PRODUCTOS (INTERACTIVO) --- */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+        }
+
+        .product-card {
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            position: relative;
+            border: 1px solid rgba(0,0,0,0.03);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-15px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .card-image-wrapper {
+            height: 300px; /* Altura fija para uniformidad */
+            overflow: hidden;
+            position: relative;
+            background-color: #f1f5f9; /* Fondo gris claro para resaltar el producto */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .card-img {
+            width: auto;
+            height: 100%;
+            max-width: 100%;
+            object-fit: contain;
+            transition: transform 0.6s ease;
+        }
+
+        .product-card:hover .card-img { transform: scale(1.1); }
+
+        .card-overlay {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            z-index: 2;
+        }
+        
+        .badge {
+            background: var(--white);
+            color: var(--primary);
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            text-transform: uppercase;
+        }
+
+        .card-content { padding: 30px; flex-grow: 1; display: flex; flex-direction: column;}
+
+        .card-category {
+            color: var(--secondary);
+            font-weight: 700;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .product-card h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.4rem;
+            color: var(--primary);
+            margin-bottom: 12px;
+        }
+
+        .product-card p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+
+        .card-stats {
+            display: flex;
+            justify-content: space-between;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 20px;
+            margin-top: auto;
+        }
+
+        .stat {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.85rem;
+            color: var(--text-main);
+            font-weight: 600;
+        }
+        
+        .stat i { color: var(--accent); font-size: 1.2rem; }
+
+        /* --- 7. PROCESO (STEPS) --- */
+        .process-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+        }
+
+        .process-step {
+            text-align: center;
+            position: relative;
+            padding: 30px 20px;
+            background: var(--white);
+            border-radius: 16px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid rgba(0,0,0,0.03);
+            transition: var(--transition);
+        }
+
+        .process-step:hover {
+            transform: translateY(-5px);
+            border-color: var(--secondary);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .step-number {
+            font-size: 4rem;
+            font-weight: 900;
+            color: #f1f5f9;
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            z-index: 0;
+            line-height: 1;
+        }
+
+        .step-content { position: relative; z-index: 1; }
+
+        .step-icon-box {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--bg-body);
+            border-radius: 50%;
+            border: 2px solid var(--secondary);
+        }
+
+        .step-icon { font-size: 2.5rem; color: var(--secondary); }
+
+        .process-step h4 { font-size: 1.1rem; color: var(--primary); margin-bottom: 10px; font-weight: 700; }
+        .process-step p { font-size: 0.9rem; color: var(--text-light); line-height: 1.5; }
+
+        /* Video CTA */
+        .video-cta-container { text-align: center; margin-top: 50px; }
+        .video-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 30px;
+            background-color: var(--secondary);
+            color: var(--white);
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+        .video-cta:hover { background-color: #008f65; transform: scale(1.05); }
+
+        /* --- 8. FOOTER --- */
+        footer {
+            background: #0f172a; /* Azul noche muy oscuro */
+            color: #cbd5e1;
+            padding: 80px 8% 20px;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr;
+            gap: 50px;
+            margin-bottom: 50px;
+        }
+        
+        .footer-brand h2 { color: var(--white); margin-bottom: 20px; font-family: 'Montserrat', sans-serif; }
+        .footer-col h4 { color: var(--white); margin-bottom: 20px; text-transform: uppercase; font-size: 0.9rem; letter-spacing: 1px; }
+        
+        .footer-links { list-style: none; }
+        .footer-links li { margin-bottom: 12px; }
+        .footer-links a { color: #94a3b8; text-decoration: none; transition: 0.3s; }
+        .footer-links a:hover { color: var(--accent); padding-left: 5px; }
+
+        .copyright {
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 20px;
+            font-size: 0.85rem;
+        }
+
+        /* --- 9. ANIMACIONES --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes fadeInRight {
+            from { opacity: 0; transform: translateX(40px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        /* --- 10. RESPONSIVE --- */
+        @media (max-width: 968px) {
+            .hero-container { grid-template-columns: 1fr; text-align: center; }
+            .hero-content { margin-bottom: 40px; }
+            .hero h1 { font-size: 2.8rem; }
+            .hero-btns { justify-content: center; }
+            
+            .nav-links {
+                position: absolute;
+                top: 0;
+                right: 0;
+                height: 100vh;
+                background: var(--white);
+                flex-direction: column;
+                width: 70%;
+                justify-content: center;
+                align-items: center;
+                transform: translateX(100%);
+                transition: transform 0.4s ease-in-out;
+                box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+            }
+            .nav-links.active { transform: translateX(0); }
+            .menu-toggle { display: block; z-index: 1001; }
+            
+            .process-container { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 600px) {
+            .process-container { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr; text-align: center; }
+            .hero h1 { font-size: 2.2rem; }
+            .stats-section { flex-direction: column; gap: 30px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">
+            <img src="LOGO BELTRAN SAC.jpg" alt="Logo Beltrán S.A.C.">
+        </div>
+        <ul class="nav-links">
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#productos">Productos</a></li>
+            <li><a href="#proceso">Proceso</a></li>
+            <li><a href="#contacto" class="nav-cta">Contáctanos</a></li>
+        </ul>
+        <div class="menu-toggle">
+            <i class="ph ph-list"></i>
+        </div>
+    </nav>
+
+    <header class="hero" id="inicio">
+        <div class="hero-container">
+            <div class="hero-content">
+                <span class="tag-hero">Innovación en Alimentos</span>
+                <h1>NUTRICIÓN INTELIGENTE PARA CADA ETAPA</h1>
+                <p>Descubre la nueva línea de atún fortificado con Omega-3, proteínas y calcio en envase Retort Pouch. Tecnología, sabor y salud en un solo empaque.</p>
+                <div class="hero-btns">
+                    <a href="#productos" class="btn btn-primary">Ver Productos <i class="ph-bold ph-arrow-right"></i></a>
+                    <a href="#proceso" class="btn btn-outline">Proceso</a>
+                </div>
+            </div>
+            <div class="hero-image-wrapper">
+                <img src="PRODUCTOS3.jpg" alt="Línea Completa Beltrán" class="hero-img-main">
+            </div>
+        </div>
+    </header>
+
+    <div class="stats-section reveal">
+        <div class="stat-item">
+            <h3>25g</h3>
+            <p>Proteína por Pouch</p>
+        </div>
+        <div class="stat-item">
+            <h3>100%</h3>
+            <p>Libre de Conservantes</p>
+        </div>
+        <div class="stat-item">
+            <h3>Ω-3</h3>
+            <p>Alto en EPA y DHA</p>
+        </div>
+    </div>
+
+    <section id="productos">
+        <div class="section-header reveal">
+            <h2>Nuestra Colección</h2>
+            <p>Tres formulaciones diseñadas científicamente para cubrir necesidades específicas.</p>
+        </div>
+
+        <div class="products-grid">
+            
+            <article class="product-card reveal">
+                <div class="card-image-wrapper">
+                    <div class="card-overlay"><span class="badge">Adulto Mayor</span></div>
+                    <img src="producto 1.jpg" alt="Beltrán Senior - Calcio" class="card-img">
+                </div>
+                <div class="card-content">
+                    <span class="card-category">Beltrán Senior</span>
+                    <h3>Fortificado + Calcio</h3>
+                    <p>Fórmula especializada para la protección ósea con Calcio y Vitamina D. Textura extra suave.</p>
+                    <div class="card-stats">
+                        <span class="stat"><i class="ph-fill ph-bone"></i> Huesos Fuertes</span>
+                        <span class="stat"><i class="ph-fill ph-sun"></i> Vitamina D</span>
+                    </div>
+                </div>
+            </article>
+
+            <article class="product-card reveal">
+                <div class="card-image-wrapper">
+                    <div class="card-overlay"><span class="badge">Deportistas</span></div>
+                    <img src="producto 2.jpg" alt="Beltrán Performance - Proteína" class="card-img">
+                </div>
+                <div class="card-content">
+                    <span class="card-category">Beltrán Performance</span>
+                    <h3>Alto en Proteínas</h3>
+                    <p>Diseñado para recuperación post-entreno. Proteína magra limpia sin grasas saturadas.</p>
+                    <div class="card-stats">
+                        <span class="stat"><i class="ph-fill ph-barbell"></i> 25g Proteína</span>
+                        <span class="stat"><i class="ph-fill ph-heartbeat"></i> Recuperación</span>
+                    </div>
+                </div>
+            </article>
+
+            <article class="product-card reveal">
+                <div class="card-image-wrapper">
+                    <div class="card-overlay"><span class="badge">Niños</span></div>
+                    <img src="producto 3.jpg" alt="Beltrán Kids - Omega 3" class="card-img">
+                </div>
+                <div class="card-content">
+                    <span class="card-category">Beltrán Kids</span>
+                    <h3>Omega Brain Boost</h3>
+                    <p>Potenciado con DHA para el desarrollo cognitivo. Sabor suave ideal para loncheras.</p>
+                    <div class="card-stats">
+                        <span class="stat"><i class="ph-fill ph-brain"></i> Cerebro Sano</span>
+                        <span class="stat"><i class="ph-fill ph-smiley"></i> Rico Sabor</span>
+                    </div>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+    <section id="proceso" style="background-color: #fff;">
+        <div class="section-header reveal">
+            <h2>Tecnología y Calidad</h2>
+            <p>Del mar a tu mesa, garantizando la trazabilidad en cada paso mediante procesos certificados.</p>
+        </div>
+
+        <div class="process-container reveal">
+            <div class="process-step">
+                <div class="step-number">01</div>
+                <div class="step-content">
+                    <div class="step-icon-box">
+                        <i class="ph-fill ph-boat step-icon"></i>
+                    </div>
+                    <h4>Pesca Sostenible</h4>
+                    <p>Captura certificada respetando el ecosistema marino.</p>
+                </div>
+            </div>
+            <div class="process-step">
+                <div class="step-number">02</div>
+                <div class="step-content">
+                    <div class="step-icon-box">
+                        <i class="ph-fill ph-factory step-icon"></i>
+                    </div>
+                    <h4>Proceso Térmico</h4>
+                    <p>Esterilización en retorta para garantizar inocuidad sin conservantes.</p>
+                </div>
+            </div>
+            <div class="process-step">
+                <div class="step-number">03</div>
+                <div class="step-content">
+                    <div class="step-icon-box">
+                        <i class="ph-fill ph-flask step-icon"></i>
+                    </div>
+                    <h4>Fortificación</h4>
+                    <p>Adición precisa de micronutrientes (Calcio, Omega-3) según el target.</p>
+                </div>
+            </div>
+            <div class="process-step">
+                <div class="step-number">04</div>
+                <div class="step-content">
+                    <div class="step-icon-box">
+                        <i class="ph-fill ph-package step-icon"></i>
+                    </div>
+                    <h4>Retort Pouch</h4>
+                    <p>Envasado estéril ligero, seguro y fácil de transportar.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="video-cta-container reveal">
+            <a href="https://www.youtube.com/watch?v=hPLsJdVFTC8" target="_blank" class="video-cta">
+                <i class="ph-fill ph-play-circle" style="font-size: 1.5rem;"></i> Ver video del Layout de Beltrán S.A.C.
+            </a>
+        </div>
+    </section>
+
+    <footer id="contacto">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <h2>BELTRÁN S.A.C.</h2>
+                <p>Líderes en innovación alimentaria en el Perú. 
+                <p>Curso Integrador I.</p>
+            <p>Richard Guerrero Marin</p>
+            </div>
+            <div class="footer-col">
+                <h4>Enlaces Rápidos</h4>
+                <ul class="footer-links">
+                    <li><a href="#productos">Catálogo</a></li>
+                    <li><a href="#proceso">Proceso Industrial</a></li>
+                    <li><a href="#">Certificaciones</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contacto</h4>
+                <ul class="footer-links">
+                    <li><a href="#">ventas@beltran.com.pe</a></li>
+                    <li><a href="#">+51 927 438 574</a></li>
+                    <li><a href="#">Chimbote, Perú</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2025 Beltrán S.A.C. Universidad Tecnológica del Perú.</p>
+        </div>
+    </footer>
+
+    <script>
+        // 1. Animación de Scroll (Reveal Elements)
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+        // 2. Menú Móvil
+        const menuToggle = document.querySelector('.menu-toggle');
+        const navLinks = document.querySelector('.nav-links');
+
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            // Cambiar icono
+            const icon = menuToggle.querySelector('i');
+            if (navLinks.classList.contains('active')) {
+                icon.classList.replace('ph-list', 'ph-x');
+            } else {
+                icon.classList.replace('ph-x', 'ph-list');
+            }
+        });
+        
+        // Cerrar menú al hacer clic en un enlace
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                const icon = menuToggle.querySelector('i');
+                icon.classList.replace('ph-x', 'ph-list');
+            });
+        });
+    </script>
+</body>
+</html>
